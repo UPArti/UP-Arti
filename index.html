@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UP АРТИ — Все ссылки</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 28px 14px;
+    background: #01010a;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ===== КОСМОС ===== */
+  .space-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -4;
+    background:
+      radial-gradient(ellipse 1200px 800px at 80% 5%, rgba(150, 60, 255, 0.9), transparent 60%),
+      radial-gradient(ellipse 1000px 700px at 5% 85%, rgba(0, 110, 255, 0.85), transparent 60%),
+      radial-gradient(ellipse 800px 600px at 45% 50%, rgba(255, 40, 160, 0.55), transparent 62%),
+      radial-gradient(ellipse 650px 500px at 95% 95%, rgba(255, 110, 0, 0.5), transparent 60%),
+      radial-gradient(circle at 50% 30%, rgba(60, 20, 120, 0.5), transparent 70%),
+      #01010a;
+  }
+
+  .stars {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    pointer-events: none;
+    background-repeat: repeat;
+  }
+
+  .stars-1 {
+    background-image:
+      radial-gradient(3.5px 3.5px at 20px 30px, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 120px 80px, #fff, transparent),
+      radial-gradient(3.5px 3.5px at 200px 160px, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 300px 40px, #fff, transparent),
+      radial-gradient(3.5px 3.5px at 80px 220px, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 260px 260px, #fff, transparent);
+    background-size: 380px 320px;
+    animation: twinkle 2.6s ease-in-out infinite alternate, drift 70s linear infinite;
+  }
+
+  .stars-2 {
+    background-image:
+      radial-gradient(2.5px 2.5px at 50px 100px, #aaddff, transparent),
+      radial-gradient(3.5px 3.5px at 180px 20px, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 280px 180px, #ffddaa, transparent),
+      radial-gradient(3.5px 3.5px at 100px 280px, #fff, transparent);
+    background-size: 420px 360px;
+    animation: twinkle 4.2s ease-in-out infinite alternate-reverse, driftReverse 90s linear infinite;
+    opacity: 0.95;
+  }
+
+  .stars-3 {
+    background-image:
+      radial-gradient(2.5px 2.5px at 30px 50px, #fff, transparent),
+      radial-gradient(2.5px 2.5px at 150px 120px, #aaddff, transparent),
+      radial-gradient(3px 3px at 250px 250px, #fff, transparent);
+    background-size: 520px 460px;
+    animation: drift 55s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.3; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes drift {
+    0% { background-position: 0 0; }
+    100% { background-position: 380px 320px; }
+  }
+
+  @keyframes driftReverse {
+    0% { background-position: 0 0; }
+    100% { background-position: -420px 360px; }
+  }
+
+  /* Падающие звёзды */
+  .shooting-star {
+    position: fixed;
+    z-index: -2;
+    width: 180px;
+    height: 2px;
+    background: linear-gradient(90deg, rgba(255,255,255,0), #fff, rgba(255,255,255,0));
+    transform: rotate(35deg);
+    opacity: 0;
+    animation: shoot 6s linear infinite;
+    pointer-events: none;
+  }
+
+  .shooting-star::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 12px #fff, 0 0 24px #88ccff;
+  }
+
+  @keyframes shoot {
+    0% { opacity: 0; transform: translate(0, 0) rotate(35deg); }
+    5% { opacity: 1; }
+    20% { opacity: 1; }
+    25% { opacity: 0; transform: translate(750px, 430px) rotate(35deg); }
+    100% { opacity: 0; transform: translate(750px, 430px) rotate(35deg); }
+  }
+
+  .container {
+    width: 100%;
+    max-width: 460px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .donate-banner {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    margin-bottom: 18px;
+    border: 1px solid rgba(255, 140, 0, 0.55);
+    box-shadow: 0 0 22px rgba(255, 90, 0, 0.35);
+  }
+
+  .donate-banner img {
+    width: 100%;
+    display: block;
+  }
+
+  /* ===== АВА: ОГНЕННАЯ ЭНЕРГОСФЕРА ===== */
+  .avatar-wrap {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Пульсирующий ореол */
+  .avatar-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 130, 0, 0.6), rgba(255, 40, 0, 0.3) 50%, transparent 72%);
+    animation: pulse 2.8s ease-in-out infinite;
+    z-index: 0;
+  }
+
+  /* Вращающиеся языки пламени (видимые) */
+  .avatar-flames {
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(255, 80, 0, 0) 0deg,
+      rgba(255, 140, 0, 0.95) 30deg,
+      rgba(255, 220, 0, 0.6) 60deg,
+      rgba(255, 80, 0, 0) 90deg,
+      rgba(255, 140, 0, 0) 180deg,
+      rgba(255, 140, 0, 0.95) 210deg,
+      rgba(255, 220, 0, 0.6) 240deg,
+      rgba(255, 80, 0, 0) 270deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 56%, #000 58%, #000 78%, transparent 80%);
+    mask: radial-gradient(circle, transparent 56%, #000 58%, #000 78%, transparent 80%);
+    animation: spin 5s linear infinite;
+    z-index: 1;
+    opacity: 1;
+  }
+
+  /* Второй слой пламени (медленнее, наоборот) */
+  .avatar-flames-2 {
+    position: absolute;
+    inset: -22px;
+    border-radius: 50%;
+    background: conic-gradient(
+      from 180deg,
+      rgba(255, 60, 0, 0) 0deg,
+      rgba(255, 100, 0, 0.55) 25deg,
+      rgba(255, 180, 0, 0.35) 50deg,
+      rgba(255, 60, 0, 0) 75deg,
+      rgba(255, 100, 0, 0) 180deg,
+      rgba(255, 100, 0, 0.55) 205deg,
+      rgba(255, 180, 0, 0.35) 230deg,
+      rgba(255, 60, 0, 0) 255deg
+    );
+    -webkit-mask: radial-gradient(circle, transparent 62%, #000 64%, #000 82%, transparent 84%);
+    mask: radial-gradient(circle, transparent 62%, #000 64%, #000 82%, transparent 84%);
+    animation: spinReverse 9s linear infinite;
+    z-index: 1;
+    opacity: 0.9;
+  }
+
+  .avatar-ring-outer {
+    position: absolute;
+    inset: -2px;
+    border-radius: 50%;
+    border: 3px solid #ff8c00;
+    box-shadow:
+      0 0 14px #ff8c00,
+      0 0 30px rgba(255, 120, 0, 0.85),
+      inset 0 0 14px rgba(255, 120, 0, 0.6);
+    z-index: 2;
+  }
+
+  .avatar-ring-inner {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 10px #ffd700;
+    z-index: 3;
+  }
+
+  .avatar {
+    position: relative;
+    z-index: 4;
+    width: 134px;
+    height: 134px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    background: #111;
+    border: 2px solid #01010a;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.85; }
+    50% { transform: scale(1.14); opacity: 0.45; }
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes spinReverse {
+    to { transform: rotate(-360deg); }
+  }
+
+  h1 {
+    font-size: 26px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .verified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #1da1f2;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .subtitle-yellow {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffcc00;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: #9a9ab5;
+    margin-bottom: 20px;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #e8e8f0;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.1s, border-color 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .btn:hover {
+    background: rgba(255, 255, 255, 0.13);
+    border-color: rgba(255, 255, 255, 0.28);
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: translateY(0);
+  }
+
+  .btn .icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .btn .icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .btn .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.25;
+  }
+
+  .btn .label {
+    font-size: 11px;
+    color: #a0a0bb;
+    font-weight: 400;
+  }
+
+  .card-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 10px;
+    padding: 11px 14px;
+    margin-bottom: 9px;
+  }
+
+  .card-box .icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .card-box .icon svg {
+    width: 24px;
+    height: 24px;
+    display: block;
+  }
+
+  .card-box .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.25;
+    flex: 1;
+  }
+
+  .card-box .card-label {
+    font-size: 11px;
+    color: #a0a0bb;
+  }
+
+  .card-box .card-number {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: #fff;
+  }
+
+  .copy-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: #ddd;
+    padding: 6px 11px;
+    border-radius: 7px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+
+  .copy-btn:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .copy-btn.copied {
+    background: #2e7d32;
+    border-color: #2e7d32;
+    color: #fff;
+  }
+
+  .footer {
+    margin-top: 26px;
+    font-size: 11px;
+    color: #6a6a85;
+  }
+</style>
+</head>
+<body>
+
+<div class="space-bg"></div>
+<div class="stars stars-1"></div>
+<div class="stars stars-2"></div>
+<div class="stars stars-3"></div>
+<div class="shooting-star" style="top: 12%;"></div>
+<div class="shooting-star" style="top: 40%; animation-delay: 2.5s;"></div>
+<div class="shooting-star" style="top: 72%; animation-delay: 4.5s;"></div>
+
+<div class="container">
+
+  <div class="donate-banner">
+    <img src="avatar1.jpg" alt="Донат — Спасибо за поддержку!">
+  </div>
+
+  <div class="avatar-wrap">
+    <div class="avatar-flames"></div>
+    <div class="avatar-flames-2"></div>
+    <div class="avatar-ring-outer"></div>
+    <div class="avatar-ring-inner"></div>
+    <img class="avatar" src="avatar.jpg" alt="UP АРТИ">
+  </div>
+
+  <h1>UP АРТИ <span class="verified">✓</span></h1>
+  <p class="subtitle-yellow">ПОДДЕРЖАТЬ МЕНЯ ТУТ</p>
+  <p class="subtitle">Все мои ссылки — здесь</p>
+
+  <a class="btn" href="https://donatepay.ru/don/Arti333" target="_blank" rel="noopener">
+    <span class="icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="8" cy="12" r="4.5" fill="none" stroke="#2ecc71" stroke-width="1.8"/>
+        <circle cx="16" cy="12" r="4.5" fill="none" stroke="#2ecc71" stroke-width="1.8"/>
+        <circle cx="8" cy="12" r="1.4" fill="#2ecc71"/>
+        <circle cx="16" cy="12" r="1.4" fill="#2ecc71"/>
+      </svg>
+    </span>
+    <span class="text">DonatePay<span class="label">Донат на развитие канала</span></span>
+  </a>
+
+  <div class="card-box">
+    <span class="icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="2.5" fill="#1e88e5"/>
+        <rect x="2" y="8.5" width="20" height="2.5" fill="#0d47a1"/>
+        <rect x="5" y="14" width="6" height="1.6" rx="0.8" fill="#bbdefb"/>
+      </svg>
+    </span>
+    <span class="text">
+      <span class="card-label">Номер карты (МИР) — Озон Банк</span>
+      <span class="card-number" id="cardNumber">2204 3212 4632 4925</span>
+    </span>
+    <button class="copy-btn" onclick="copyCard(this)">Скопировать</button>
+  </div>
+
+  <a class="btn" href="https://www.donationalerts.com/r/artifull2_00" target="_blank" rel="noopener">
+    <span class="icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 4h11l4 4v9a3 3 0 0 1-3 3H7l-3 2v-2a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#ff9800"/>
+        <rect x="10.5" y="7" width="2.2" height="5" rx="1" fill="#fff"/>
+        <circle cx="11.6" cy="14.6" r="1.2" fill="#fff"/>
+      </svg>
+    </span>
+    <span class="text">DonationAlerts<span class="label">Донат на развитие канала</span></span>
+  </a>
+
+  <a class="btn" href="https://www.youtube.com/@UPartiX" target="_blank" rel="noopener">
+    <span class="icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="2" y="5.5" width="20" height="13" rx="4" fill="#ff0000"/>
+        <polygon points="10,9 10,15 15.5,12" fill="#fff"/>
+      </svg>
+    </span>
+    <span class="text">YouTube<span class="label">Смотри новые ролики и стримы</span></span>
+  </a>
+
+  <a class="btn" href="https://t.me/artilegaX" target="_blank" rel="noopener">
+    <span class="icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" fill="#29b6f6"/>
+        <path d="M7 12.2l10-4-1.6 9-3.2-2.4-1.8 1.5.3-2.3 5.4-4.2-6.5 2.5z" fill="#fff"/>
+      </svg>
+    </span>
+    <span class="text">Telegram<span class="label">Мой личный ТГ канал</span></span>
+  </a>
+
+  <a class="btn" href="https://vk.ru/artifull2" target="_blank" rel="noopener">
+    <span class="icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="#2787f5"/>
+        <path d="M6.5 9.5h2.2c.2 0 .4.2.5.4.4 1.3 1 2.4 1.4 2.4.2 0 .3-.2.3-.6V9.5h2.3v2.2c0 .3.2.4.4.3.6-.5 1.2-1.5 1.5-2.5h2.3c-.2 1.2-.9 2.3-1.6 3 .7.6 1.5 1.6 1.8 2.6h-2.4c-.3-.8-.8-1.6-1.4-2.1-.4-.3-.9-.3-.9.2v1.9H12c-2.2 0-4-1.5-5-4.2-.2-.6-.3-1.2-.5-1.8z" fill="#fff"/>
+      </svg>
+    </span>
+    <span class="text">VK<span class="label">Мой личный VK</span></span>
+  </a>
+
+  <div class="footer">© UP АРТИ</div>
+
+</div>
+
+<script>
+function copyCard(btn) {
+  const number = document.getElementById('cardNumber').textContent.replace(/\s/g, '');
+  navigator.clipboard.writeText(number).then(() => {
+    btn.textContent = 'Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Скопировать';
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    alert('Не удалось скопировать. Номер: ' + number);
+  });
+}
+</script>
+
+</body>
+</html>
