@@ -19,7 +19,6 @@
     position: relative;
   }
 
-  /* Живой космос */
   .space-bg {
     position: fixed;
     inset: 0;
@@ -101,52 +100,45 @@
     z-index: 1;
   }
 
-  /* Красивая ава: двойное кольцо, свечение, пульс */
+  /* Щит / эмблема вместо круга */
   .avatar-wrap {
     position: relative;
-    width: 160px;
-    height: 160px;
-    margin: 0 auto 16px;
+    width: 170px;
+    height: 185px;
+    margin: 0 auto 18px;
     display: flex;
     align-items: center;
     justify-content: center;
+    filter: drop-shadow(0 0 18px rgba(255, 110, 0, 0.75)) drop-shadow(0 0 40px rgba(255, 50, 0, 0.45));
+    animation: float 4s ease-in-out infinite;
   }
 
-  .avatar-wrap::before {
-    content: '';
-    position: absolute;
-    inset: -12px;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, #ff4500, #ffcc00, #ff2200, #ff8c00, #ff4500);
-    filter: blur(14px);
-    opacity: 0.95;
-    animation: spin 4s linear infinite, pulse 2.2s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
   }
 
-  .avatar-wrap::after {
-    content: '';
+  .avatar-shield {
     position: absolute;
     inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from 180deg, #ffdd55, #ff5500, #ffdd55, #ff5500, #ffdd55);
-    animation: spinReverse 6s linear infinite;
+    clip-path: polygon(50% 0%, 100% 18%, 100% 72%, 50% 100%, 0% 72%, 0% 18%);
+    background: conic-gradient(from 0deg, #ff4500, #ffcc00, #ff2200, #ff8c00, #ff4500);
+    animation: spin 5s linear infinite;
   }
 
-  .avatar-inner {
-    position: relative;
-    z-index: 2;
-    width: 130px;
-    height: 130px;
-    border-radius: 50%;
-    padding: 4px;
+  .avatar-shield-inner {
+    position: absolute;
+    inset: 5px;
+    clip-path: polygon(50% 0%, 100% 18%, 100% 72%, 50% 100%, 0% 72%, 0% 18%);
     background: #03030a;
-    box-shadow: 0 0 30px rgba(255, 130, 0, 0.75);
   }
 
   .avatar {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
+    position: relative;
+    z-index: 2;
+    width: 132px;
+    height: 132px;
+    clip-path: polygon(50% 0%, 100% 18%, 100% 72%, 50% 100%, 0% 72%, 0% 18%);
     object-fit: cover;
     display: block;
     background: #111;
@@ -154,15 +146,6 @@
 
   @keyframes spin {
     to { transform: rotate(360deg); }
-  }
-
-  @keyframes spinReverse {
-    to { transform: rotate(-360deg); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.9; }
-    50% { transform: scale(1.12); opacity: 0.55; }
   }
 
   h1 {
@@ -208,7 +191,6 @@
     margin-bottom: 18px;
   }
 
-  /* Баннер ДОНАТ — наверх */
   .donate-banner {
     width: 100%;
     border-radius: 14px;
@@ -367,21 +349,19 @@
 <div class="container">
 
   <div class="avatar-wrap">
-    <div class="avatar-inner">
-      <img class="avatar" src="avatar.jpg" alt="UP АРТИ">
-    </div>
+    <div class="avatar-shield"></div>
+    <div class="avatar-shield-inner"></div>
+    <img class="avatar" src="avatar.jpg" alt="UP АРТИ">
   </div>
 
   <h1>UP АРТИ <span class="verified">✓</span></h1>
   <p class="subtitle-yellow">ПОДДЕРЖАТЬ МЕНЯ ТУТ</p>
   <p class="subtitle">Все мои ссылки — здесь</p>
 
-  <!-- Баннер ДОНАТ наверху -->
   <div class="donate-banner">
     <img src="avatar1.jpg" alt="Донат — Спасибо за поддержку!">
   </div>
 
-  <!-- DonatePay — зелёный фирменный -->
   <a class="btn" href="https://donatepay.ru/don/Arti333" target="_blank" rel="noopener">
     <span class="icon">
       <svg viewBox="0 0 24 24">
@@ -394,7 +374,6 @@
     <span class="text">DonatePay<span class="label">Донат на развитие канала</span></span>
   </a>
 
-  <!-- Карта — сине-голубая -->
   <div class="card-box">
     <span class="icon">
       <svg viewBox="0 0 24 24">
@@ -410,7 +389,6 @@
     <button class="copy-btn" onclick="copyCard(this)">Скопировать</button>
   </div>
 
-  <!-- DonationAlerts — оранжевый -->
   <a class="btn" href="https://www.donationalerts.com/r/artifull2_00" target="_blank" rel="noopener">
     <span class="icon">
       <svg viewBox="0 0 24 24">
@@ -422,7 +400,6 @@
     <span class="text">DonationAlerts<span class="label">Донат на развитие канала</span></span>
   </a>
 
-  <!-- YouTube — красный -->
   <a class="btn" href="https://www.youtube.com/@UPartiX" target="_blank" rel="noopener">
     <span class="icon">
       <svg viewBox="0 0 24 24">
@@ -433,7 +410,6 @@
     <span class="text">YouTube<span class="label">Смотри новые ролики и стримы</span></span>
   </a>
 
-  <!-- Telegram — голубой -->
   <a class="btn" href="https://t.me/artilegaX" target="_blank" rel="noopener">
     <span class="icon">
       <svg viewBox="0 0 24 24">
@@ -444,7 +420,6 @@
     <span class="text">Telegram<span class="label">Мой личный ТГ канал</span></span>
   </a>
 
-  <!-- VK — синий -->
   <a class="btn" href="https://vk.ru/artifull2" target="_blank" rel="noopener">
     <span class="icon">
       <svg viewBox="0 0 24 24">
